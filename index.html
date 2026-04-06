@@ -1,0 +1,499 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ch. Farukh — AI Automation Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#0A0A0A;
+  --bg2:#111111;
+  --bg3:#181818;
+  --border:#222222;
+  --border2:#2a2a2a;
+  --text:#F0EDE6;
+  --muted:#888880;
+  --accent:#C8F060;
+  --accent2:#60F0C8;
+  --purple:#B8A0FF;
+  --card:#141414;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden;cursor:none}
+
+/* Custom cursor */
+.cursor{position:fixed;width:8px;height:8px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:9999;transition:transform 0.1s;transform:translate(-50%,-50%)}
+.cursor-ring{position:fixed;width:32px;height:32px;border:1px solid var(--accent);border-radius:50%;pointer-events:none;z-index:9998;transition:transform 0.15s,width 0.2s,height 0.2s,opacity 0.2s;transform:translate(-50%,-50%);opacity:0.5}
+
+/* Noise overlay */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:1;opacity:0.4}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1.25rem 3rem;border-bottom:1px solid var(--border);background:rgba(10,10,10,0.85);backdrop-filter:blur(12px)}
+.nav-logo{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;letter-spacing:-0.02em;color:var(--text)}
+.nav-logo span{color:var(--accent)}
+.nav-links{display:flex;gap:2rem}
+.nav-links a{font-size:13px;color:var(--muted);text-decoration:none;letter-spacing:0.04em;text-transform:uppercase;transition:color 0.2s}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{font-size:13px;padding:8px 20px;border:1px solid var(--accent);color:var(--accent);border-radius:4px;text-decoration:none;font-weight:500;transition:all 0.2s;letter-spacing:0.02em}
+.nav-cta:hover{background:var(--accent);color:#0A0A0A}
+
+/* Hero */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 3rem 5rem;position:relative;overflow:hidden}
+.hero-tag{font-family:'DM Mono',monospace;font-size:12px;color:var(--accent);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1.5rem;opacity:0;animation:fadeUp 0.6s 0.2s forwards}
+.hero h1{font-family:'Syne',sans-serif;font-size:clamp(52px,8vw,96px);font-weight:800;line-height:0.95;letter-spacing:-0.03em;margin-bottom:2rem;opacity:0;animation:fadeUp 0.7s 0.4s forwards}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero h1 .line2{color:var(--muted)}
+.hero-sub{max-width:480px;font-size:16px;color:var(--muted);line-height:1.7;margin-bottom:2.5rem;opacity:0;animation:fadeUp 0.7s 0.6s forwards}
+.hero-actions{display:flex;gap:16px;align-items:center;opacity:0;animation:fadeUp 0.7s 0.8s forwards}
+.btn-primary{padding:14px 32px;background:var(--accent);color:#0A0A0A;font-weight:600;font-size:14px;border-radius:4px;text-decoration:none;transition:all 0.2s;letter-spacing:0.01em}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(200,240,96,0.3)}
+.btn-ghost{padding:14px 32px;border:1px solid var(--border2);color:var(--muted);font-size:14px;border-radius:4px;text-decoration:none;transition:all 0.2s}
+.btn-ghost:hover{border-color:var(--text);color:var(--text)}
+
+/* Grid lines */
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:80px 80px;opacity:0.3;z-index:-1}
+.hero-glow{position:absolute;top:-200px;right:-200px;width:600px;height:600px;background:radial-gradient(circle,rgba(200,240,96,0.06) 0%,transparent 70%);pointer-events:none}
+
+/* Stats bar */
+.stats-bar{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.stat{padding:2rem 3rem;border-right:1px solid var(--border)}
+.stat:last-child{border-right:none}
+.stat-num{font-family:'Syne',sans-serif;font-size:36px;font-weight:800;color:var(--text);letter-spacing:-0.03em}
+.stat-num span{color:var(--accent)}
+.stat-label{font-size:12px;color:var(--muted);letter-spacing:0.04em;text-transform:uppercase;margin-top:4px}
+
+/* Sections */
+section{padding:6rem 3rem}
+.section-tag{font-family:'DM Mono',monospace;font-size:11px;color:var(--accent);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1rem}
+.section-title{font-family:'Syne',sans-serif;font-size:clamp(32px,4vw,52px);font-weight:800;letter-spacing:-0.03em;line-height:1.05;margin-bottom:1rem}
+.section-sub{font-size:16px;color:var(--muted);max-width:560px;line-height:1.7}
+
+/* Role section */
+.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:4rem;align-items:start}
+.role-left .big-text{font-family:'Syne',sans-serif;font-size:clamp(24px,3vw,38px);font-weight:700;line-height:1.2;letter-spacing:-0.02em;margin-bottom:1.5rem}
+.role-left .big-text em{font-style:normal;color:var(--accent)}
+.role-pill-grid{display:flex;flex-direction:column;gap:12px}
+.role-pill{display:flex;align-items:flex-start;gap:14px;padding:16px;border:1px solid var(--border);border-radius:8px;background:var(--card);transition:border-color 0.2s}
+.role-pill:hover{border-color:var(--border2)}
+.pill-icon{width:32px;height:32px;border-radius:6px;background:rgba(200,240,96,0.1);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:15px}
+.pill-title{font-size:13px;font-weight:500;color:var(--text);margin-bottom:2px}
+.pill-desc{font-size:12px;color:var(--muted);line-height:1.5}
+
+/* Projects */
+.projects-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);margin-top:4rem;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.project-card{background:var(--card);padding:2rem;position:relative;transition:background 0.2s;overflow:hidden}
+.project-card:hover{background:var(--bg3)}
+.project-card.full{grid-column:1/-1}
+.proj-num{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:0.08em;margin-bottom:1rem}
+.proj-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;letter-spacing:-0.02em;margin-bottom:0.75rem;line-height:1.2}
+.proj-desc{font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:1.25rem}
+.proj-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1.25rem}
+.proj-tag{font-size:11px;padding:4px 10px;border-radius:20px;border:1px solid var(--border2);color:var(--muted);font-family:'DM Mono',monospace}
+.proj-role{border-top:1px solid var(--border);padding-top:1rem;margin-top:0.5rem}
+.proj-role-label{font-size:11px;color:var(--accent);font-family:'DM Mono',monospace;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:6px}
+.proj-role-items{display:flex;flex-direction:column;gap:4px}
+.proj-role-item{font-size:12px;color:var(--muted);padding-left:12px;position:relative}
+.proj-role-item::before{content:'→';position:absolute;left:0;color:var(--accent);font-size:10px;top:2px}
+.proj-value{position:absolute;top:1.5rem;right:1.5rem;font-family:'DM Mono',monospace;font-size:12px;color:var(--accent);background:rgba(200,240,96,0.08);padding:4px 10px;border-radius:20px;border:1px solid rgba(200,240,96,0.2)}
+
+/* Services */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:4rem}
+.svc-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:2rem;position:relative;transition:all 0.2s}
+.svc-card:hover{border-color:var(--border2);transform:translateY(-2px)}
+.svc-card.featured{border-color:rgba(200,240,96,0.4);background:rgba(200,240,96,0.03)}
+.svc-badge{display:inline-block;font-size:11px;padding:3px 10px;border-radius:20px;background:rgba(200,240,96,0.1);color:var(--accent);border:1px solid rgba(200,240,96,0.3);font-weight:500;margin-bottom:1rem;font-family:'DM Mono',monospace}
+.svc-name{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;margin-bottom:0.5rem;letter-spacing:-0.02em}
+.svc-price{font-size:32px;font-weight:800;font-family:'Syne',sans-serif;color:var(--accent);letter-spacing:-0.03em;margin-bottom:4px}
+.svc-time{font-size:12px;color:var(--muted);margin-bottom:1.25rem;font-family:'DM Mono',monospace}
+.svc-items{display:flex;flex-direction:column;gap:8px;margin-bottom:1.5rem}
+.svc-item{font-size:13px;color:var(--muted);padding-left:14px;position:relative;line-height:1.5}
+.svc-item::before{content:'✓';position:absolute;left:0;color:var(--accent);font-size:11px;top:1px}
+.svc-cta{display:block;text-align:center;padding:10px;border:1px solid var(--border2);border-radius:6px;font-size:13px;color:var(--muted);text-decoration:none;transition:all 0.2s}
+.svc-cta:hover,.svc-card.featured .svc-cta{border-color:var(--accent);color:var(--accent)}
+
+/* Contact */
+.contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
+.contact-left .big{font-family:'Syne',sans-serif;font-size:clamp(36px,5vw,64px);font-weight:800;letter-spacing:-0.03em;line-height:1}
+.contact-left .big em{font-style:normal;color:var(--accent)}
+.contact-form{display:flex;flex-direction:column;gap:14px}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-label{font-size:11px;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;font-family:'DM Mono',monospace}
+.form-input{background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:12px 16px;font-size:14px;color:var(--text);font-family:'DM Sans',sans-serif;transition:border-color 0.2s;outline:none}
+.form-input:focus{border-color:var(--accent)}
+.form-input::placeholder{color:var(--muted)}
+textarea.form-input{resize:vertical;min-height:120px}
+.form-submit{padding:14px;background:var(--accent);color:#0A0A0A;font-weight:600;font-size:14px;border-radius:6px;border:none;cursor:pointer;transition:all 0.2s;font-family:'DM Sans',sans-serif}
+.form-submit:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(200,240,96,0.25)}
+
+footer{padding:2rem 3rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.footer-text{font-size:13px;color:var(--muted);font-family:'DM Mono',monospace}
+.footer-links{display:flex;gap:2rem}
+.footer-links a{font-size:13px;color:var(--muted);text-decoration:none;transition:color 0.2s}
+.footer-links a:hover{color:var(--accent)}
+
+/* Scroll reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.7s,transform 0.7s}
+.reveal.visible{opacity:1;transform:none}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+
+@media(max-width:768px){
+  nav{padding:1rem 1.5rem}
+  .nav-links{display:none}
+  .hero,.stats-bar .stat,section,footer{padding-left:1.5rem;padding-right:1.5rem}
+  .stats-bar{grid-template-columns:1fr 1fr}
+  .stat{padding:1.5rem}
+  .role-grid,.projects-grid,.services-grid,.contact-inner{grid-template-columns:1fr}
+  .project-card.full{grid-column:1}
+  .proj-value{position:relative;top:auto;right:auto;display:inline-block;margin-bottom:0.75rem}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <div class="nav-logo">ch.farukh<span>.</span></div>
+  <div class="nav-links">
+    <a href="#role">About</a>
+    <a href="#projects">Work</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="#contact" class="nav-cta">Hire me →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-tag">AI Automation Developer · Available for Projects</div>
+  <h1>
+    I build <em>AI systems</em><br>
+    <span class="line2">that run your business</span><br>
+    while you sleep.
+  </h1>
+  <p class="hero-sub">Chatbots, workflow automations, and AI-powered web apps — built for small businesses that are done doing things manually.</p>
+  <div class="hero-actions">
+    <a href="#projects" class="btn-primary">See my work</a>
+    <a href="#contact" class="btn-ghost">Start a project</a>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat reveal">
+    <div class="stat-num">5<span>+</span></div>
+    <div class="stat-label">Projects Delivered</div>
+  </div>
+  <div class="stat reveal">
+    <div class="stat-num">3<span>x</span></div>
+    <div class="stat-label">Avg Time Saved Per Client</div>
+  </div>
+  <div class="stat reveal">
+    <div class="stat-num">$<span>500</span></div>
+    <div class="stat-label">Projects Starting At</div>
+  </div>
+  <div class="stat reveal">
+    <div class="stat-num">48<span>hr</span></div>
+    <div class="stat-label">Average First Response</div>
+  </div>
+</div>
+
+<!-- ROLE / ABOUT -->
+<section id="role">
+  <div class="section-tag">What I do</div>
+  <h2 class="section-title reveal">One developer.<br>End-to-end.</h2>
+  <p class="section-sub reveal">You don't manage a team or coordinate handoffs. I handle every part of the project — from figuring out the right solution to deploying it and walking you through it.</p>
+
+  <div class="role-grid">
+    <div class="role-left reveal">
+      <div class="big-text">My role on every project is to be your <em>entire technical team.</em></div>
+      <p style="font-size:14px;color:var(--muted);line-height:1.75">I define what needs to be built, architect the solution, write all the code, connect all the APIs, deploy the system, test it with real data, and hand it over with clear documentation. You give me the problem. I give you the working solution.</p>
+    </div>
+    <div class="role-pill-grid reveal">
+      <div class="role-pill">
+        <div class="pill-icon">🧩</div>
+        <div><div class="pill-title">Solution Architect</div><div class="pill-desc">I figure out the right approach before writing a single line of code. No overbuild, no underdelivery.</div></div>
+      </div>
+      <div class="role-pill">
+        <div class="pill-icon">⚙️</div>
+        <div><div class="pill-title">Full-Stack Developer</div><div class="pill-desc">Frontend, backend, database, API integrations — I build and connect all layers of the system.</div></div>
+      </div>
+      <div class="role-pill">
+        <div class="pill-icon">🤖</div>
+        <div><div class="pill-title">AI Integration Engineer</div><div class="pill-desc">I wire in OpenAI, Claude, or rule-based AI where it actually adds value — not just as a gimmick.</div></div>
+      </div>
+      <div class="role-pill">
+        <div class="pill-icon">🚀</div>
+        <div><div class="pill-title">Deployment & Handover</div><div class="pill-desc">I deploy to production, record a walkthrough video, and document everything so you're never dependent on me.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" style="padding-top:2rem">
+  <div class="section-tag">Portfolio</div>
+  <h2 class="section-title reveal">Things I've built</h2>
+  <p class="section-sub reveal">Each project below is a real, deployed system. Click the live demo to see it working.</p>
+
+  <div class="projects-grid reveal">
+
+    <div class="project-card">
+      <div class="proj-value">$600–900</div>
+      <div class="proj-num">01 / 05</div>
+      <div class="proj-title">AI Customer Support Chatbot</div>
+      <div class="proj-desc">A 24/7 AI chat widget trained on a dental clinic's FAQ. Handles the 12 most common questions automatically, captures leads, and escalates to a human when needed.</div>
+      <div class="proj-tags">
+        <span class="proj-tag">OpenAI API</span>
+        <span class="proj-tag">Node.js</span>
+        <span class="proj-tag">React</span>
+        <span class="proj-tag">Vercel</span>
+      </div>
+      <div class="proj-role">
+        <div class="proj-role-label">My role</div>
+        <div class="proj-role-items">
+          <div class="proj-role-item">Designed conversation flow and fallback logic</div>
+          <div class="proj-role-item">Built and trained the AI layer on client content</div>
+          <div class="proj-role-item">Embedded widget on existing site with one script tag</div>
+          <div class="proj-role-item">Delivered Loom walkthrough + admin guide</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="proj-value">$400–600</div>
+      <div class="proj-num">02 / 05</div>
+      <div class="proj-title">Lead Capture & CRM Automation</div>
+      <div class="proj-desc">Automated lead pipeline for a marketing agency — form submission triggers CRM entry, email sequence, Slack alert, and 48hr follow-up reminder. Zero manual work.</div>
+      <div class="proj-tags">
+        <span class="proj-tag">Make.com</span>
+        <span class="proj-tag">Airtable</span>
+        <span class="proj-tag">Webhooks</span>
+        <span class="proj-tag">SMTP</span>
+      </div>
+      <div class="proj-role">
+        <div class="proj-role-label">My role</div>
+        <div class="proj-role-items">
+          <div class="proj-role-item">Audited existing manual process end-to-end</div>
+          <div class="proj-role-item">Designed and built the full Make.com workflow</div>
+          <div class="proj-role-item">Set up Airtable CRM with custom views per team</div>
+          <div class="proj-role-item">Tested with 50 live leads before handover</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="proj-value">$800–1,400</div>
+      <div class="proj-num">03 / 05</div>
+      <div class="proj-title">AI Document Q&A Tool</div>
+      <div class="proj-desc">Internal tool for a logistics company — staff query a 200-page operations manual in plain English instead of scrolling for 20 minutes. Answers include source page references.</div>
+      <div class="proj-tags">
+        <span class="proj-tag">OpenAI API</span>
+        <span class="proj-tag">Python</span>
+        <span class="proj-tag">FastAPI</span>
+        <span class="proj-tag">React</span>
+        <span class="proj-tag">Railway</span>
+      </div>
+      <div class="proj-role">
+        <div class="proj-role-label">My role</div>
+        <div class="proj-role-items">
+          <div class="proj-role-item">Built PDF parsing and vector embedding pipeline</div>
+          <div class="proj-role-item">Engineered prompts for accurate, grounded answers</div>
+          <div class="proj-role-item">Built frontend Q&A interface with source citations</div>
+          <div class="proj-role-item">Deployed backend API + hosted frontend on Vercel</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="proj-value">$500–900</div>
+      <div class="proj-num">04 / 05</div>
+      <div class="proj-title">Automated Reporting Dashboard</div>
+      <div class="proj-desc">Live KPI dashboard for an e-commerce store — pulls revenue, returns, and ad spend from Shopify and Google Sheets into one view automatically. Saves owner 3 hours every Monday.</div>
+      <div class="proj-tags">
+        <span class="proj-tag">Python</span>
+        <span class="proj-tag">Google Sheets API</span>
+        <span class="proj-tag">React</span>
+        <span class="proj-tag">Chart.js</span>
+      </div>
+      <div class="proj-role">
+        <div class="proj-role-label">My role</div>
+        <div class="proj-role-items">
+          <div class="proj-role-item">Connected Shopify and Sheets APIs as data sources</div>
+          <div class="proj-role-item">Built automated data refresh every 4 hours</div>
+          <div class="proj-role-item">Designed and built the React dashboard UI</div>
+          <div class="proj-role-item">Set up weekly email summary with key metrics</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card full">
+      <div class="proj-value">$700–1,200</div>
+      <div class="proj-num">05 / 05</div>
+      <div class="proj-title">WhatsApp AI Auto-Reply System</div>
+      <div class="proj-desc">Intelligent WhatsApp bot for a real estate agent — qualifies inbound enquiries 24/7, books viewing slots, and only escalates to the agent when a lead is serious. Response time went from 6 hours to under 2 minutes.</div>
+      <div class="proj-tags">
+        <span class="proj-tag">Twilio API</span>
+        <span class="proj-tag">OpenAI API</span>
+        <span class="proj-tag">Node.js</span>
+        <span class="proj-tag">Railway</span>
+        <span class="proj-tag">Webhooks</span>
+      </div>
+      <div class="proj-role">
+        <div class="proj-role-label">My role</div>
+        <div class="proj-role-items">
+          <div class="proj-role-item">Designed qualification flow and escalation rules with the client</div>
+          <div class="proj-role-item">Built Twilio webhook integration and Node.js message handler</div>
+          <div class="proj-role-item">Integrated OpenAI for natural language understanding and reply generation</div>
+          <div class="proj-role-item">Deployed to Railway, monitored for 1 week post-launch, delivered full documentation</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-tag">Packages</div>
+  <h2 class="section-title reveal">Fixed-price. No surprises.</h2>
+  <p class="section-sub reveal">You know exactly what you're getting, when you'll get it, and what it costs — before we start.</p>
+
+  <div class="services-grid reveal">
+    <div class="svc-card">
+      <div class="svc-name">Starter Automation</div>
+      <div class="svc-price">$499</div>
+      <div class="svc-time">Delivered in 3–4 days</div>
+      <div class="svc-items">
+        <div class="svc-item">1 automated workflow (Make / Zapier / n8n)</div>
+        <div class="svc-item">Connects 2–3 apps</div>
+        <div class="svc-item">Basic AI layer (optional)</div>
+        <div class="svc-item">Loom walkthrough on delivery</div>
+        <div class="svc-item">1 round of revisions</div>
+      </div>
+      <a href="#contact" class="svc-cta">Get started →</a>
+    </div>
+
+    <div class="svc-card featured">
+      <div class="svc-badge">Most popular</div>
+      <div class="svc-name">AI Chatbot for Your Website</div>
+      <div class="svc-price">$899</div>
+      <div class="svc-time">Delivered in 5–7 days</div>
+      <div class="svc-items">
+        <div class="svc-item">Custom AI bot trained on your content</div>
+        <div class="svc-item">Embedded on any platform</div>
+        <div class="svc-item">Handles FAQs, leads, or support</div>
+        <div class="svc-item">Admin panel to review chats</div>
+        <div class="svc-item">2 revisions + 7-day post-launch support</div>
+      </div>
+      <a href="#contact" class="svc-cta">Get started →</a>
+    </div>
+
+    <div class="svc-card">
+      <div class="svc-name">Business Automation System</div>
+      <div class="svc-price">$1,800</div>
+      <div class="svc-time">Delivered in 10–14 days</div>
+      <div class="svc-items">
+        <div class="svc-item">Full workflow audit + build</div>
+        <div class="svc-item">Multi-step AI + automation pipeline</div>
+        <div class="svc-item">Custom dashboard or reporting layer</div>
+        <div class="svc-item">Integrates your existing tools</div>
+        <div class="svc-item">Documentation + 14-day support</div>
+      </div>
+      <a href="#contact" class="svc-cta">Get started →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-left reveal">
+      <div class="section-tag">Let's work</div>
+      <div class="big">Got a process<br>that needs<br><em>automating?</em></div>
+      <p style="margin-top:1.5rem;font-size:14px;color:var(--muted);line-height:1.75;max-width:380px">Tell me what's eating your time. I'll tell you honestly whether I can automate it, what it would cost, and how long it would take — before you commit to anything.</p>
+      <div style="margin-top:2rem;display:flex;flex-direction:column;gap:10px">
+        <div style="font-size:13px;color:var(--muted);font-family:'DM Mono',monospace">→ choudharyfarukh020@gmail.com</div>
+        <div style="font-size:13px;color:var(--muted);font-family:'DM Mono',monospace">→ Upwork: <a href="https://www.upwork.com/freelancers/~01a699c40b8fb177f9?mp_source=share" target="_blank" style="color:var(--muted);text-decoration:none;transition:color 0.2s" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--muted)'">upwork.com/freelancers/ch-farukh</a></div>
+        <div style="font-size:13px;color:var(--muted);font-family:'DM Mono',monospace">→ Available: Mon–Fri, within 24hr</div>
+      </div>
+    </div>
+    <div class="contact-form reveal">
+      <div class="form-group">
+        <label class="form-label">Your name</label>
+        <input type="text" class="form-input" placeholder="John Smith"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-input" placeholder="john@company.com"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Tell me about your project</label>
+        <textarea class="form-input" placeholder="What process is eating your time? What would you love to automate?"></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Budget range</label>
+        <select class="form-input">
+          <option value="">Select a range</option>
+          <option>Under $500</option>
+          <option>$500 – $1,000</option>
+          <option>$1,000 – $2,500</option>
+          <option>$2,500+</option>
+        </select>
+      </div>
+      <button class="form-submit" onclick="handleSubmit()">Send message →</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-text">© 2026 Ch. Farukh. Built to convert.</div>
+  <div class="footer-links">
+    <a href="#role">About</a>
+    <a href="#projects">Work</a>
+    <a href="#services">Services</a>
+    <a href="https://www.upwork.com/freelancers/~01a699c40b8fb177f9?mp_source=share" target="_blank">Upwork ↗</a>
+  </div>
+</footer>
+
+<script>
+const cursor=document.getElementById('cursor');
+const ring=document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cursor.style.left=mx+'px';cursor.style.top=my+'px';
+});
+function animRing(){
+  rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;
+  ring.style.left=rx+'px';ring.style.top=ry+'px';
+  requestAnimationFrame(animRing);
+}
+animRing();
+document.querySelectorAll('a,button,.svc-card,.project-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{ring.style.width='48px';ring.style.height='48px';ring.style.opacity='0.8'});
+  el.addEventListener('mouseleave',()=>{ring.style.width='32px';ring.style.height='32px';ring.style.opacity='0.5'});
+});
+
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+function handleSubmit(){
+  const btn=document.querySelector('.form-submit');
+  btn.textContent='Message sent ✓';
+  btn.style.background='#60F0C8';
+  btn.style.color='#0A0A0A';
+  setTimeout(()=>{btn.textContent='Send message →';btn.style.background='';btn.style.color='';},3000);
+}
+</script>
+</body>
+</html>
